@@ -1,0 +1,22 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: quarkus_postgres
+    environment:
+      POSTGRES_USER: abc_user
+      POSTGRES_PASSWORD: abc_password
+      POSTGRES_DB: tipo_cambio_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - quarkus-net
+
+volumes:
+  pgdata:
+
+networks:
+  quarkus-net:
